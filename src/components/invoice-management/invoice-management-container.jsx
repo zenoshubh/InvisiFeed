@@ -15,6 +15,7 @@ import SampleInvoicesModal from "./sample-invoices-modal";
 import ConfirmModal from "@/components/modals/confirm-modal";
 import CompleteProfileDialog from "@/components/business-page-components/complete-profile-dialog";
 import { SubscriptionPopup } from "@/components/modals/subscription-popup";
+import { couponSchema } from "@/schemas/coupon";
 
 export default function InvoiceManagementContainer({ initialData }) {
   const {
@@ -36,6 +37,8 @@ export default function InvoiceManagementContainer({ initialData }) {
   const [sendingEmail, setSendingEmail] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [lastActionType, setLastActionType] = useState(null); // "uploaded" | "created" | null
+  const [uploadedFileName, setUploadedFileName] = useState("");
 
   // Modal states
   const [showCouponForm, setShowCouponForm] = useState(false);
@@ -54,6 +57,7 @@ export default function InvoiceManagementContainer({ initialData }) {
     expiryDays: "30",
   });
   const [couponSaved, setCouponSaved] = useState(false);
+  const [couponErrors, setCouponErrors] = useState({});
 
   const fileInputRef = useRef(null);
 
@@ -121,6 +125,8 @@ export default function InvoiceManagementContainer({ initialData }) {
         setCustomerEmail(result.data.customerEmail || "");
         setCustomerAmount(result.data.customerAmount);
         setDailyUploadCount(result.data.dailyUploadCount);
+        setLastActionType("uploaded");
+        setUploadedFileName(file.name);
         setEmailSent(false);
         setCouponSaved(false);
         setCouponData({
@@ -203,6 +209,9 @@ export default function InvoiceManagementContainer({ initialData }) {
         setExtractedCustomerEmail(result.data.customerEmail);
         setCustomerEmail(result.data.customerEmail);
         setCustomerAmount(result.data.customerAmount);
+        setLastActionType("created");
+        setUploadedFileName("");
+        setEmailSent(false);
         setShowCreateInvoice(false);
       } else {
         toast.error(result.message);
@@ -228,6 +237,8 @@ export default function InvoiceManagementContainer({ initialData }) {
         setInvoiceNumber("");
         setCustomerEmail("");
         setEmailSent(false);
+        setLastActionType(null);
+        setUploadedFileName("");
         setFile(null);
         setCouponData({
           couponCode: "",
@@ -250,14 +261,32 @@ export default function InvoiceManagementContainer({ initialData }) {
   };
 
   const handleCouponSave = () => {
-    if (
-      !couponData.couponCode ||
-      !couponData.description ||
-      !couponData.expiryDays
-    ) {
-      toast.error("Please fill all coupon fields");
+    const normalizedCoupon = {
+      couponCode: couponData.couponCode.trim().toUpperCase(),
+      description: couponData.description.trim(),
+      expiryDays: Number(couponData.expiryDays),
+    };
+
+    const validation = couponSchema.safeParse(normalizedCoupon);
+    if (!validation.success) {
+      const fieldErrors = {};
+      for (const issue of validation.error.issues) {
+        const fieldName = issue.path[0];
+        if (fieldName && !fieldErrors[fieldName]) {
+          fieldErrors[fieldName] = issue.message;
+        }
+      }
+      setCouponErrors(fieldErrors);
+      toast.error(validation.error.issues[0]?.message || "Invalid coupon data");
       return;
     }
+
+    setCouponErrors({});
+    setCouponData({
+      couponCode: validation.data.couponCode,
+      description: validation.data.description,
+      expiryDays: String(validation.data.expiryDays),
+    });
     setCouponSaved(true);
     setShowCouponForm(false);
     toast.success("Coupon saved successfully");
@@ -280,6 +309,8 @@ export default function InvoiceManagementContainer({ initialData }) {
     setExtractedCustomerEmail("");
     setCustomerAmount("");
     setEmailSent(false);
+    setLastActionType(null);
+    setUploadedFileName("");
     setCouponSaved(false);
     setCouponData({
       couponCode: "",
@@ -393,6 +424,8 @@ export default function InvoiceManagementContainer({ initialData }) {
         setCustomerEmail(result.data.customerEmail || "");
         setCustomerAmount(result.data.customerAmount);
         setDailyUploadCount(result.data.dailyUploadCount);
+        setLastActionType("uploaded");
+        setUploadedFileName(`${sampleInvoice.name}.pdf`);
         setEmailSent(false);
         setCouponSaved(false);
         setCouponData({
@@ -424,6 +457,9 @@ export default function InvoiceManagementContainer({ initialData }) {
           couponData={couponData}
           business={business}
           showCreateInvoice={showCreateInvoice}
+          hasGeneratedInvoice={Boolean(pdfUrl || feedbackUrl)}
+          lastActionType={lastActionType}
+          uploadedFileName={uploadedFileName}
           onFileChange={handleFileChange}
           onUpload={handleUpload}
           onShowSampleInvoices={() => setShowSampleInvoices(true)}
@@ -475,8 +511,18 @@ export default function InvoiceManagementContainer({ initialData }) {
         <CouponFormModal
           isOpen={showCouponForm}
           couponData={couponData}
-          onClose={() => setShowCouponForm(false)}
-          onCouponChange={setCouponData}
+          errors={couponErrors}
+          onClose={() => {
+            setCouponErrors({});
+            setShowCouponForm(false);
+          }}
+          onCouponChange={(updated) => {
+            setCouponData(updated);
+            // Clear field errors as the user edits
+            if (Object.keys(couponErrors).length > 0) {
+              setCouponErrors({});
+            }
+          }}
           onSave={handleCouponSave}
         />
 

@@ -1,7 +1,6 @@
 'use server';
 
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth/options';
+import { getCachedSession } from '@/lib/auth/session';
 import AccountModel from '@/models/account';
 import BusinessModel from '@/models/business';
 import SubscriptionModel from '@/models/subscription';
@@ -19,7 +18,7 @@ import SubscriptionModel from '@/models/subscription';
  */
 export async function getAuthenticatedSession() {
   try {
-    const session = await getServerSession(authOptions);
+    const session = await getCachedSession();
 
     if (!session || !session.user) {
       return { success: false, message: 'Unauthorized' };

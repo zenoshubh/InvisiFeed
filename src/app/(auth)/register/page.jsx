@@ -1,16 +1,18 @@
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { getCachedSession } from "@/lib/auth/session";
 import RegisterClient from "./client";
 import LoadingScreen from "@/components/common/loading-screen";
 import { Suspense } from "react";
 
 export default async function RegisterPage() {
-  const session = await getServerSession(authOptions);
+  const session = await getCachedSession();
 
-  // If already logged in, redirect to dashboard or home
-  if (session) {
-    redirect(`/user/${session.user.username}/dashboard`);
+  // If already logged in, redirect to complete-profile if pending, otherwise dashboard
+  if (session?.user?.username) {
+    if (session.user.isProfileCompleted === "pending") {
+      redirect("/complete-profile");
+    }
+    redirect(`/user/${session.user.username}/generate`);
   }
 
   return (

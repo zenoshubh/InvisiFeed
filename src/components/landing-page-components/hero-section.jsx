@@ -126,8 +126,8 @@ function HeroSection() {
             className="flex-1 relative w-full md:w-auto mt-6 md:mt-0 "
           >
             <div className="relative w-full h-[300px] sm:h-[350px] md:h-[400px]">
-              {/* Invoice with QR Code */}
-              <div className="absolute top-0 right-0 w-[80%] h-[80%] bg-white rounded-lg shadow-2xl transform rotate-3 z-10 hover:text-gray-300 transition-all duration-500 ease-in-out">
+              {/* Invoice with QR Code - explicit dark text color so invoice details are always visible on white background */}
+              <div className="absolute top-0 right-0 w-[80%] h-[80%] bg-white text-gray-700 rounded-lg shadow-2xl transform rotate-3 z-10">
                 <div className="p-3 sm:p-4">
                   <div className="flex justify-between items-center mb-3 sm:mb-4">
                     <h3 className="text-base sm:text-lg font-bold text-gray-800">

@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input"; // Input component
 import { Button } from "@/components/ui/button"; // Button component
 import { signInSchema } from "@/schemas/auth/signin";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { getSession, signIn, signOut, useSession } from "next-auth/react";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
@@ -69,8 +69,12 @@ function SignInClient() {
     if (status === "authenticated" && session?.user?.username && isNavigatingToGoogleAuth) {
       // Reset loading state
       setIsNavigatingToGoogleAuth(false);
-      // Redirect to user page
-      router.replace(`/user/${session.user.username}/generate`);
+      // Redirect new users to complete-profile, otherwise to generate page
+      const targetPath =
+        session.user.isProfileCompleted === "pending"
+          ? "/complete-profile"
+          : `/user/${session.user.username}/generate`;
+      router.replace(targetPath);
     } else if (status === "unauthenticated" && isNavigatingToGoogleAuth) {
       // If authentication failed, reset loading state
       setIsNavigatingToGoogleAuth(false);
@@ -106,8 +110,18 @@ function SignInClient() {
       }
     }
 
-    // After successful sign-in, refresh the page to trigger server component re-render
-    // The server component (page.jsx) will check session and redirect if authenticated
+    // Fetch the newly created session so we can route directly in one step
+    const updatedSession = await getSession();
+    if (updatedSession?.user?.username) {
+      const targetPath =
+        updatedSession.user.isProfileCompleted === "pending"
+          ? "/complete-profile"
+          : `/user/${updatedSession.user.username}/generate`;
+      router.replace(targetPath);
+      return;
+    }
+
+    // Fallback: refresh so Server Component handles the redirect
     setIsSubmitting(false);
     router.refresh();
   };

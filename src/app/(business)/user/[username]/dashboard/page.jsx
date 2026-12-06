@@ -1,6 +1,4 @@
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth/options";
+import { getCachedSession } from "@/lib/auth/session";
 import { getDashboardMetrics } from "@/fetchers/dashboard-metrics";
 import DashboardContainer from "@/components/dashboard/dashboard-container";
 import UserRatingsGraph from "@/components/business-page-components/user-ratings-graph";
@@ -8,7 +6,7 @@ import ScrollToTop from "@/components/common/scroll-to-top";
 
 export default async function DashboardPage() {
   // Auth check is handled by layout.js
-  const session = await getServerSession(authOptions);
+  const session = await getCachedSession();
 
   // Check if user has pro plan
   const isPro = session.user?.plan?.planName !== "free";

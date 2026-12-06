@@ -10,126 +10,192 @@ import {
 import { renderToStream } from "@react-pdf/renderer";
 import QRCode from "qrcode";
 
-// Create styles
+// Modern print-friendly styles aligned with InvisiFeed's dark + gold brand palette
 const styles = StyleSheet.create({
   page: {
-    backgroundColor: "#ffffff",
-    padding: 30,
+    backgroundColor: "#FFFFFF",
+    paddingTop: 28,
+    paddingBottom: 90,
+    paddingHorizontal: 32,
     fontSize: 10,
+    color: "#0F172A",
   },
-  centerContent: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  companyInfo: {
-    textAlign: "center",
-    marginBottom: 10,
-  },
-  companyName: {
-    fontSize: 36,
-    fontWeight: "bold",
-    color: "#4f46e5",
-  },
-  orgInfo: {
-    display: "flex",
+  headerCard: {
+    backgroundColor: "#0A0A0A",
+    borderRadius: 12,
+    paddingVertical: 18,
+    paddingHorizontal: 22,
+    borderBottom: "3px solid #FACC15",
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 18,
+  },
+  brandColumn: {
+    flexDirection: "column",
+  },
+  companyName: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#FACC15",
+    letterSpacing: 0.5,
   },
   companyTagline: {
-    fontSize: 14,
-    color: "#6b7280",
-    alignSelf: "center",
+    fontSize: 10,
+    color: "#D1D5DB",
+    marginTop: 3,
   },
-  invoiceDetails: {
-    marginTop: 20,
+  headerBadge: {
+    backgroundColor: "#1A1A1A",
+    border: "1px solid #FACC15",
+    borderRadius: 999,
+    paddingVertical: 5,
+    paddingHorizontal: 12,
+  },
+  headerBadgeText: {
+    fontSize: 8,
+    fontWeight: "bold",
+    color: "#FACC15",
+    letterSpacing: 0.8,
+  },
+  detailsCard: {
+    backgroundColor: "#F8FAFC",
+    border: "1px solid #E2E8F0",
+    borderRadius: 10,
+    padding: 16,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 16,
     marginBottom: 20,
   },
-  invoiceNumber: {
-    fontSize: 16,
+  detailsColLeft: {
+    flex: 1,
+    flexDirection: "column",
+  },
+  detailsColRight: {
+    flex: 1,
+    flexDirection: "column",
+    alignItems: "flex-end",
+  },
+  sectionLabel: {
+    fontSize: 8,
     fontWeight: "bold",
-    color: "#333",
+    color: "#64748B",
+    letterSpacing: 0.8,
+    marginBottom: 4,
   },
-  invoiceDate: {
-    marginTop: 5,
-    fontSize: 12,
-    color: "#555",
+  primaryValue: {
+    fontSize: 13,
+    fontWeight: "bold",
+    color: "#0F172A",
+    marginBottom: 4,
   },
-  body: {
-    marginVertical: 20,
+  secondaryValue: {
+    fontSize: 10,
+    color: "#475569",
+    marginTop: 2,
   },
-  textCenter: {
+  qrCard: {
+    backgroundColor: "#FFFFFF",
+    border: "1.5px solid #EAB308",
+    borderRadius: 14,
+    paddingVertical: 24,
+    paddingHorizontal: 22,
+    alignItems: "center",
+    marginBottom: 18,
+  },
+  qrHeading: {
+    fontSize: 15,
+    fontWeight: "bold",
+    color: "#0F172A",
     textAlign: "center",
-    marginVertical: 5,
+    marginBottom: 6,
   },
-  infoText: {
-    fontSize: 12,
-    color: "#4b5563",
+  qrSubheading: {
+    fontSize: 10.5,
+    color: "#475569",
+    textAlign: "center",
+    marginBottom: 16,
   },
-  infoTextBold: {
-    fontSize: 14,
-    fontWeight: "bold",
-    color: "#1a1a1a",
-  },
-  link: {
-    color: "#1a56db",
-    textDecoration: "underline",
-    marginTop: 10,
+  qrFrame: {
+    backgroundColor: "#FFFFFF",
+    border: "2px solid #0A0A0A",
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 14,
   },
   qrCode: {
-    width: 100,
-    height: 100,
-    marginTop: 10,
-    marginBottom: 10,
+    width: 132,
+    height: 132,
   },
-  feedbackSection: {
-    marginTop: 30,
-    padding: 20,
-    backgroundColor: "#f9fafb",
-    borderRadius: 8,
-    border: "1px solid #eaeaea",
+  ctaPill: {
+    backgroundColor: "#0A0A0A",
+    borderRadius: 999,
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    marginTop: 2,
+  },
+  ctaLink: {
+    fontSize: 10,
+    fontWeight: "bold",
+    color: "#FACC15",
+    textDecoration: "none",
+  },
+  thankYouText: {
+    fontSize: 9.5,
+    color: "#64748B",
+    marginTop: 12,
+    textAlign: "center",
+  },
+  couponCard: {
+    backgroundColor: "#FEFCE8",
+    border: "1.5px solid #FACC15",
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    alignItems: "center",
     textAlign: "center",
   },
   couponHeader: {
-    fontSize: 14,
-    fontWeight: "bold",
-    color: "#f59e0b",
-    marginBottom: 10,
-  },
-  feedbackText: {
     fontSize: 12,
-    color: "#4b5563",
-    display: "flex",
-    gap: 4,
+    fontWeight: "bold",
+    color: "#B45309",
+    letterSpacing: 0.5,
+    marginBottom: 6,
   },
-  disclaimer: {
-    marginTop: 30,
-    padding: 10,
-    backgroundColor: "#f9fafb",
-    borderRadius: 4,
-    border: "1px solid #eaeaea",
-  },
-  disclaimerText: {
-    fontSize: 7,
-    color: "#4b5563",
-    textAlign: "center",
-    lineHeight: 1.5,
-  },
-  createdWith: {
-    textAlign: "center",
-    marginTop: 10,
+  couponBody: {
     fontSize: 10,
-    color: "#6b7280",
-    fontStyle: "italic",
-  },
-  createdWithSpan: {
-    color: "#4f46e5",
-    fontWeight: "semibold",
+    color: "#374151",
+    textAlign: "center",
+    lineHeight: 1.45,
   },
   discFooter: {
     position: "absolute",
     bottom: 20,
-    right: 20,
-    left: 20,
+    right: 32,
+    left: 32,
+  },
+  disclaimer: {
+    padding: 10,
+    backgroundColor: "#F8FAFC",
+    borderRadius: 6,
+    border: "1px solid #E2E8F0",
+  },
+  disclaimerText: {
+    fontSize: 7,
+    color: "#64748B",
+    textAlign: "center",
+    lineHeight: 1.45,
+  },
+  createdWith: {
+    textAlign: "center",
+    marginTop: 8,
+    fontSize: 9.5,
+    color: "#64748B",
+  },
+  createdWithSpan: {
+    color: "#D97706",
+    fontWeight: "bold",
   },
 });
 
@@ -137,7 +203,7 @@ export async function generateQrPdf(
   invoiceNumber,
   username,
   modifiedCouponCode = null,
-  business // This is the merged business object from session (includes account data)
+  business // Merged business object from session (includes account data)
 ) {
   try {
     // Generate QR code data URL
@@ -147,7 +213,14 @@ export async function generateQrPdf(
     if (modifiedCouponCode) {
       qrData += `&cpcd=${modifiedCouponCode.trim()}`;
     }
-    let qrDataUrl = await QRCode.toDataURL(qrData, { width: 300 });
+    const qrDataUrl = await QRCode.toDataURL(qrData, {
+      width: 320,
+      margin: 1,
+      color: {
+        dark: "#0A0A0A",
+        light: "#FFFFFF",
+      },
+    });
 
     const currentDate = new Date().toLocaleDateString("en-US", {
       year: "numeric",
@@ -159,71 +232,82 @@ export async function generateQrPdf(
     const QrDocument = () => (
       <Document>
         <Page size="A4" style={styles.page}>
-          {/* Header */}
-          <View style={[styles.header, styles.centerContent]}>
-            <View style={styles.companyInfo}>
+          {/* Brand Header */}
+          <View style={styles.headerCard}>
+            <View style={styles.brandColumn}>
               <Text style={styles.companyName}>InvisiFeed</Text>
               <Text style={styles.companyTagline}>Your Feedback Matters</Text>
             </View>
+            <View style={styles.headerBadge}>
+              <Text style={styles.headerBadgeText}>ANONYMOUS FEEDBACK</Text>
+            </View>
           </View>
-          {/* Invoice Details */}
-          <View style={styles.orgInfo}>
-            <View style={styles.invoiceDetails}>
-              <Text style={styles.invoiceNumber}>
-                From: {business?.businessName}
-              </Text>
 
-              <Text style={styles.invoiceDate}>Email: {business?.email}</Text>
+          {/* Business & Invoice Details Card */}
+          <View style={styles.detailsCard}>
+            <View style={styles.detailsColLeft}>
+              <Text style={styles.sectionLabel}>FROM</Text>
+              <Text style={styles.primaryValue}>
+                {business?.businessName || "Business"}
+              </Text>
+              {business?.email && (
+                <Text style={styles.secondaryValue}>{business.email}</Text>
+              )}
               {business?.gstinDetails?.gstinHolderName && (
-                <Text style={styles.invoiceDate}>
-                  GSTIN holder name: {business?.gstinDetails?.gstinHolderName}
+                <Text style={styles.secondaryValue}>
+                  GSTIN Holder: {business.gstinDetails.gstinHolderName}
                 </Text>
               )}
             </View>
-            <View style={styles.invoiceDetails}>
-              <Text style={styles.invoiceNumber}>Invoice: {invoiceNumber}</Text>
-              <Text style={styles.invoiceDate}>
-                Invoice Date: {currentDate}
-              </Text>
+
+            <View style={styles.detailsColRight}>
+              <Text style={styles.sectionLabel}>INVOICE DETAILS</Text>
+              <Text style={styles.primaryValue}>{invoiceNumber}</Text>
+              <Text style={styles.secondaryValue}>Date: {currentDate}</Text>
             </View>
           </View>
 
-          {/* Instructions */}
-          <View style={[styles.body, styles.centerContent]}>
-            <Text style={[styles.infoTextBold, styles.textCenter]}>
-              Scan this QR code to share your valuable feedback
+          {/* Central QR Feedback Card */}
+          <View style={styles.qrCard}>
+            <Text style={styles.qrHeading}>
+              Scan to Share Your Honest Feedback
             </Text>
-            <Text style={[styles.infoText, styles.textCenter]}>
-              Your feedback stays anonymous!
+            <Text style={styles.qrSubheading}>
+              Your feedback stays 100% anonymous and helps us improve.
             </Text>
-            <Text style={[styles.infoText, styles.textCenter]}>
-              Thank you for choosing InvisiFeed!
+
+            <View style={styles.qrFrame}>
+              <Image
+                src={qrDataUrl}
+                style={styles.qrCode}
+                alt="QR Code for feedback form"
+              />
+            </View>
+
+            <View style={styles.ctaPill}>
+              <Link src={qrData} style={styles.ctaLink}>
+                Open Feedback Form
+              </Link>
+            </View>
+
+            <Text style={styles.thankYouText}>
+              Thank you for choosing {business?.businessName || "us"}!
             </Text>
-            {/* QR Code */}
-            <Image src={qrDataUrl} style={styles.qrCode} alt="QR Code for feedback form" />
-            <Link src={qrData} style={[styles.infoText, styles.link]}>
-              Click Here
-            </Link>
           </View>
 
-          {/* Coupon Section */}
+          {/* Coupon Reward Card */}
           {modifiedCouponCode && (
-            <View style={styles.feedbackSection}>
+            <View style={styles.couponCard}>
               <Text style={styles.couponHeader}>WIN EXCLUSIVE COUPONS!</Text>
-              <View style={styles.feedbackText}>
-                <Text>
-                  Complete the feedback form to claim amazing discounts and
-                  special offers.
-                </Text>
-                <Text>Your voice helps us serve you better!</Text>
-              </View>
+              <Text style={styles.couponBody}>
+                Complete the quick feedback form to claim amazing discounts and
+                special offers. Your voice helps us serve you better!
+              </Text>
             </View>
           )}
 
-          {/*Disclaimer + Footer*/}
-
+          {/* Disclaimer + Footer */}
           <View style={styles.discFooter}>
-            {/* Disclaimer */}
             <View style={styles.disclaimer}>
               <Text style={styles.disclaimerText}>
                 Disclaimer: This tool is meant strictly for generating valid
@@ -232,13 +316,12 @@ export async function generateQrPdf(
                 Sanhita (BNS), 2023 (Sections 316 & 333). The user is solely
                 responsible for the accuracy of GSTIN or any missing
                 information; as per Rule 46 of the CGST Rules, furnishing
-                correct invoice details is the supplier’s responsibility. We are
-                not liable for any incorrect, fake, or missing GSTIN entered by
-                users.{" "}
+                correct invoice details is the supplier&apos;s responsibility.
+                We are not liable for any incorrect, fake, or missing GSTIN
+                entered by users.
               </Text>
             </View>
 
-            {/* Created with */}
             <Text style={styles.createdWith}>
               Created with{" "}
               <Text style={styles.createdWithSpan}>InvisiFeed</Text>

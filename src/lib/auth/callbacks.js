@@ -89,7 +89,13 @@ export const authCallbacks = {
     // Handle OAuth callback redirects
     // After OAuth, NextAuth will redirect to the callbackUrl or default sign-in page
     // The middleware will then handle redirecting to the user page
-    if (url.includes("/sign-in") || url === baseUrl || url === `${baseUrl}/`) {
+    if (
+      url.includes("/sign-in") ||
+      url === baseUrl ||
+      url === `${baseUrl}/` ||
+      url === "/user" ||
+      url === `${baseUrl}/user`
+    ) {
       return `${baseUrl}/sign-in`;
     }
 

@@ -1,12 +1,10 @@
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth/options";
+import { getCachedSession } from "@/lib/auth/session";
 import { getUploadCount } from "@/actions/invoice";
 import InvoiceManagementContainer from "@/components/invoice-management/invoice-management-container";
 
 export default async function InvoiceManagementPage() {
   // Auth check is handled by layout.js
-  const session = await getServerSession(authOptions);
+  const session = await getCachedSession();
 
   // Fetch initial upload count
   const uploadCountResponse = await getUploadCount();
