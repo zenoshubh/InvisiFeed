@@ -130,36 +130,42 @@ function MobileNav() {
                 onClick={() =>
                   handleNavigation(`/user/${business?.username}/generate`)
                 }
-                className="flex flex-col items-center gap-1"
+                className={`flex flex-col items-center gap-1 ${
+                  pathname.startsWith(`/user/${business?.username}/generate`)
+                    ? "text-yellow-400 font-semibold"
+                    : "text-gray-300 hover:text-yellow-400"
+                }`}
               >
-                <Zap className="h-6 w-6 text-gray-300 hover:text-yellow-400" />
-                <span className="text-xs text-gray-300 hover:text-yellow-400">
-                  Generate
-                </span>
+                <Zap className="h-6 w-6" />
+                <span className="text-xs">Generate</span>
               </Link>
               <Link
                 href={`/user/${business?.username}/dashboard`}
                 onClick={() =>
                   handleNavigation(`/user/${business?.username}/dashboard`)
                 }
-                className="flex flex-col items-center gap-1"
+                className={`flex flex-col items-center gap-1 ${
+                  pathname.startsWith(`/user/${business?.username}/dashboard`)
+                    ? "text-yellow-400 font-semibold"
+                    : "text-gray-300 hover:text-yellow-400"
+                }`}
               >
-                <BarChart2 className="h-6 w-6 text-gray-300 hover:text-yellow-400" />
-                <span className="text-xs text-gray-300 hover:text-yellow-400">
-                  Dashboard
-                </span>
+                <BarChart2 className="h-6 w-6" />
+                <span className="text-xs">Dashboard</span>
               </Link>
               <Link
                 href={`/user/${business?.username}/feedbacks`}
                 onClick={() =>
                   handleNavigation(`/user/${business?.username}/feedbacks`)
                 }
-                className="flex flex-col items-center gap-1"
+                className={`flex flex-col items-center gap-1 ${
+                  pathname.startsWith(`/user/${business?.username}/feedbacks`)
+                    ? "text-yellow-400 font-semibold"
+                    : "text-gray-300 hover:text-yellow-400"
+                }`}
               >
-                <MessageCircle className="h-6 w-6 text-gray-300 hover:text-yellow-400" />
-                <span className="text-xs text-gray-300 hover:text-yellow-400">
-                  Feedbacks
-                </span>
+                <MessageCircle className="h-6 w-6" />
+                <span className="text-xs">Feedbacks</span>
               </Link>
 
               <motion.div

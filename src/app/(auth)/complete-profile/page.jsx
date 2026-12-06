@@ -1,12 +1,11 @@
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth"; // Import from your next-auth config
-import { authOptions } from "@/lib/auth/options";
+import { getCachedSession } from "@/lib/auth/session";
 import ProfileCompletionForm from "./client"; // Client boundary
 import LoadingScreen from "@/components/common/loading-screen";
 import { Suspense } from "react";
 
 export default async function CompleteProfilePage() {
-  const session = await getServerSession(authOptions);
+  const session = await getCachedSession();
 
   // Server-side redirects (faster, no client JS)
   if (!session) {

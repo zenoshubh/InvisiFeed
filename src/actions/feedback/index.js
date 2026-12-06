@@ -138,7 +138,7 @@ export async function generateFeedbackWithAI(
       Write a personal 30-word feedback in first person ("I" perspective) based on these ratings. Make it sound natural and authentic, like a real customer sharing their experience. Include specific details about what they liked or what could be better. The character count of response in the range 100-200, strictly not above 500. Give response as plain text, no text decoration, starting or ending quotation marks, or formatting.`;
     }
 
-    const model = getGenerativeModel("gemini-2.0-flash");
+    const model = getGenerativeModel();
     const result = await model.generateContent(prompt);
     const feedback = result.response.text();
 
@@ -215,7 +215,7 @@ export async function generateSuggestionsWithAI(
 
     prompt += `\n\nProvide 2-3 specific, actionable suggestions for improvement in first person ("I suggest" or "I would recommend"). Keep each suggestion concise (max 30 words). Make them constructive and helpful. Response should be 150-250 characters. Plain text only, no formatting.`;
 
-    const model = getGenerativeModel("gemini-2.0-flash");
+    const model = getGenerativeModel();
     const result = await model.generateContent(prompt);
     const suggestions = result.response.text();
 

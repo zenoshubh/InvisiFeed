@@ -30,10 +30,10 @@ function ProfileCompletionForm({ initialSession }) {
     data: session,
     status,
     update,
-  } = useSession({
-    initialData: initialSession,
-    required: false,
-  });
+  } = useSession();
+
+  // Fall back to server-fetched initialSession so the form renders immediately without waiting for /api/auth/session
+  const activeSession = session || initialSession;
 
   const [countries, setCountries] = useState([]);
   const [states, setStates] = useState([]);
@@ -62,8 +62,7 @@ function ProfileCompletionForm({ initialSession }) {
   const [showValidation, setShowValidation] = useState(false);
 
   const [isGSTINDialogOpen, setIsGSTINDialogOpen] = useState(false);
-  console.log(session);
-  // No server-side redirect here—handled in parent server component
+  // No server-side redirect here, handled in parent server component
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -142,17 +141,17 @@ function ProfileCompletionForm({ initialSession }) {
     resolver: zodResolver(clientFormSchema),
     mode: "onBlur",
     defaultValues: {
-      businessName: session?.user?.businessName || "",
+      businessName: activeSession?.user?.businessName || "",
       phoneNumber: "",
     },
   });
 
   // Update form when session is loaded
   useEffect(() => {
-    if (session?.user) {
-      form.setValue("businessName", session.user.businessName || "");
+    if (activeSession?.user?.businessName) {
+      form.setValue("businessName", activeSession.user.businessName);
     }
-  }, [session, form]);
+  }, [activeSession, form]);
 
   // Client-side validation function
   const validateAllFields = () => {
@@ -160,7 +159,7 @@ function ProfileCompletionForm({ initialSession }) {
 
     // Basic form validation
     const formData = form.getValues();
-    if (!formData.businessName?.trim() && !session?.user?.businessName) {
+    if (!formData.businessName?.trim() && !activeSession?.user?.businessName) {
       errors.businessName = ["Business name is required"];
     }
     // Phone number validation - check if it's exactly 10 digits
@@ -222,9 +221,9 @@ function ProfileCompletionForm({ initialSession }) {
 
         // Update session and then redirect
         await update({
-          ...session,
+          ...activeSession,
           user: {
-            ...session.user,
+            ...activeSession?.user,
             businessName: result.updatedUser.businessName,
             phoneNumber: result.updatedUser.phoneNumber,
             address: result.updatedUser.address,
@@ -233,7 +232,7 @@ function ProfileCompletionForm({ initialSession }) {
         });
 
         // Direct redirect without waiting for useEffect
-        router.replace(`/user/${session?.user?.username}/generate`);
+        router.replace(`/user/${activeSession?.user?.username}/generate`);
       } else {
         toast.error(result.message || "Failed to complete profile");
         setServerErrors(result.errors || {});
@@ -263,15 +262,15 @@ function ProfileCompletionForm({ initialSession }) {
 
         // Update the session to reflect the new profile status
         await update({
-          ...session,
+          ...activeSession,
           user: {
-            ...session.user,
+            ...activeSession?.user,
             isProfileCompleted: result.profileStatus,
           },
         });
 
         // Direct redirect
-        router.push(`/user/${session?.user?.username}/generate`);
+        router.replace(`/user/${activeSession?.user?.username}/generate`);
       } else {
         toast.error(result.message || "Failed to skip profile completion");
       }
@@ -289,8 +288,8 @@ function ProfileCompletionForm({ initialSession }) {
     const clientError = clientErrors[fieldName]?.[0];
     return showValidation ? serverError || clientError : null;
   };
-  // But keep loading check for hydration
-  if (status === "loading" || isNavigatingToUserPage) {
+  // Only block with LoadingScreen if we have no server session or are navigating away
+  if ((status === "loading" && !initialSession) || isNavigatingToUserPage) {
     return <LoadingScreen />;
   }
   return (
@@ -320,18 +319,18 @@ function ProfileCompletionForm({ initialSession }) {
             <div className="flex justify-center mb-4">
               <Button
                 onClick={() => {
-                  if (!session?.user?.gstinDetails?.gstinVerificationStatus) {
+                  if (!activeSession?.user?.gstinDetails?.gstinVerificationStatus) {
                     setIsGSTINDialogOpen(true);
                   }
                 }}
-                disabled={session?.user?.gstinDetails?.gstinVerificationStatus}
+                disabled={activeSession?.user?.gstinDetails?.gstinVerificationStatus}
                 className={`${
-                  session?.user?.gstinDetails?.gstinVerificationStatus
+                  activeSession?.user?.gstinDetails?.gstinVerificationStatus
                     ? "bg-green-500/20 text-green-400 border-green-400/30 cursor-not-allowed"
                     : "bg-transparent hover:bg-yellow-400/10 text-yellow-400 border-yellow-400/20"
                 } font-medium px-4 py-2 rounded-full transition-all duration-200`}
               >
-                {session?.user?.gstinDetails?.gstinVerificationStatus ? (
+                {activeSession?.user?.gstinDetails?.gstinVerificationStatus ? (
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                     GSTIN Verified

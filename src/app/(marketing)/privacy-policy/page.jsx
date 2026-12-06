@@ -198,7 +198,7 @@ const PrivacyPolicy = () => {
                 <section>
                   <h2 className="text-2xl font-bold text-yellow-400 mb-4">10. International Data Transfers</h2>
                   <p className="text-gray-300">
-                    Your information, including Personal Information, may be transferred to — and maintained on — computers located outside of Your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those in Your jurisdiction. If You are located outside India and choose to use the Service, please note that We transfer data, including Personal Information, to India and process it there. Our service providers may also be located in other countries. We will take appropriate safeguards to ensure that Your Personal Information remains protected in accordance with this Privacy Policy and applicable law (e.g., using Standard Contractual Clauses where required).
+                    Your information, including Personal Information, may be transferred to, and maintained on, computers located outside of Your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those in Your jurisdiction. If You are located outside India and choose to use the Service, please note that We transfer data, including Personal Information, to India and process it there. Our service providers may also be located in other countries. We will take appropriate safeguards to ensure that Your Personal Information remains protected in accordance with this Privacy Policy and applicable law (e.g., using Standard Contractual Clauses where required).
                   </p>
                 </section>
 

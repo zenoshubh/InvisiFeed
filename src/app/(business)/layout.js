@@ -10,13 +10,13 @@ export const metadata = {
 
 export default function BusinessLayout({ children }) {
   return (
-    <Suspense fallback={<LoadingScreen />}>
-      <div className="min-h-screen bg-[#0A0A0A]">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <MobileNav />
-      </div>
-    </Suspense>
+    <div className="min-h-screen bg-[#0A0A0A]">
+      <Navbar />
+      <main>
+        <Suspense fallback={<LoadingScreen />}>{children}</Suspense>
+      </main>
+      <Footer />
+      <MobileNav />
+    </div>
   );
 }

@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth/options";
+import { getCachedSession } from "@/lib/auth/session";
 import LoadingScreen from "@/components/common/loading-screen";
 import { Suspense } from "react";
 
 export default async function UserLayout({ children, params }) {
-  const session = await getServerSession(authOptions);
+  const session = await getCachedSession();
   const { username } = await params;
 
   // Check authentication

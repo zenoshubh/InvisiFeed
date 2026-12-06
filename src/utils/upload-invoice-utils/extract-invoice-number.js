@@ -2,7 +2,7 @@ import { getGenerativeModel } from "@/lib/google-ai";
 
 export async function extractInvoiceNumberFromPdf(buffer) {
   try {
-    const model = getGenerativeModel("gemini-2.0-flash");
+    const model = getGenerativeModel();
 
     const pdfBuffer = Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer);
 

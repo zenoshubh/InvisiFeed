@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 export default function CouponFormModal({
   isOpen,
   couponData,
+  errors = {},
   onClose,
   onCouponChange,
   onSave,
@@ -35,12 +36,19 @@ export default function CouponFormModal({
                   couponCode: e.target.value.toUpperCase(),
                 })
               }
-              className="w-full px-4 py-3 bg-[#0A0A0A] border border-yellow-400/20 rounded-xl text-white focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/30 transition-all duration-300"
-              placeholder="Enter coupon code"
+              className={`w-full px-4 py-3 bg-[#0A0A0A] border rounded-xl text-white focus:outline-none focus:ring-1 transition-all duration-300 ${
+                errors.couponCode
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/30"
+                  : "border-yellow-400/20 focus:border-yellow-400 focus:ring-yellow-400/30"
+              }`}
+              placeholder="Enter coupon code (e.g. SAVE10)"
             />
+            {errors.couponCode && (
+              <p className="text-xs text-red-400 mt-1.5">{errors.couponCode}</p>
+            )}
             <p className="text-xs text-gray-400 mt-2">
-              This coupon code will go under slight modification for security
-              purposes
+              3-10 uppercase letters and numbers only. This coupon code will go
+              under slight modification for security purposes.
             </p>
           </div>
           <div>
@@ -55,10 +63,19 @@ export default function CouponFormModal({
                   description: e.target.value,
                 })
               }
-              className="w-full px-4 py-3 bg-[#0A0A0A] border border-yellow-400/20 rounded-xl text-white focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/30 transition-all duration-300"
-              placeholder="Enter coupon description"
+              className={`w-full px-4 py-3 bg-[#0A0A0A] border rounded-xl text-white focus:outline-none focus:ring-1 transition-all duration-300 ${
+                errors.description
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/30"
+                  : "border-yellow-400/20 focus:border-yellow-400 focus:ring-yellow-400/30"
+              }`}
+              placeholder="Enter coupon description (min 10 characters)"
               rows="3"
             />
+            {errors.description && (
+              <p className="text-xs text-red-400 mt-1.5">
+                {errors.description}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -73,9 +90,17 @@ export default function CouponFormModal({
                   expiryDays: e.target.value,
                 })
               }
-              className="w-full px-4 py-3 bg-[#0A0A0A] border border-yellow-400/20 rounded-xl text-white focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/30 transition-all duration-300"
+              className={`w-full px-4 py-3 bg-[#0A0A0A] border rounded-xl text-white focus:outline-none focus:ring-1 transition-all duration-300 ${
+                errors.expiryDays
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/30"
+                  : "border-yellow-400/20 focus:border-yellow-400 focus:ring-yellow-400/30"
+              }`}
               min="1"
+              max="365"
             />
+            {errors.expiryDays && (
+              <p className="text-xs text-red-400 mt-1.5">{errors.expiryDays}</p>
+            )}
           </div>
         </div>
         <div className="flex justify-end gap-3 mt-8">

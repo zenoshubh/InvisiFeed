@@ -148,7 +148,7 @@ export default function RegisterClient() {
     setIsNavigatingToGoogleAuth(true);
     try {
       await signIn("google", {
-        callbackUrl: "/user",
+        callbackUrl: "/sign-in",
         redirect: true,
       });
     } catch (error) {
